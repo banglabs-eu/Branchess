@@ -758,6 +758,7 @@ const translations = {
   libraryError: { en: 'Could not load study library' },
   studyLoaded: { en: 'Study loaded' },
   exportPGN: { en: 'Export PGN' },
+  undo: { en: 'Undo' },
   bestWhite: { en: 'Best for White' },
   bestBlack: { en: 'Best for Black' },
   save: { en: 'Save \u2193' },

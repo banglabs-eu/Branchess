@@ -134,6 +134,26 @@
   background: rgba(100, 100, 100, 0.9);
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .tree-zoom-bar {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .tree-zoom-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .tree-zoom-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  .tree-zoom-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
 /* Annotation context menu */
 .anno-menu {
   position: fixed;

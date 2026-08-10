@@ -77,6 +77,14 @@ export class UIPanel {
     helpBtn.textContent = '?';
     this._btnBox.appendChild(helpBtn);
 
+    this.undoBtn = document.createElement('button');
+    this.undoBtn.className = 'undo-btn';
+    this.undoBtn.ariaLabel = 'Undo';
+    this.undoBtn.title = t('undo') + ' (U)';
+    this.undoBtn.textContent = '↶';
+    this.undoBtn.addEventListener('click', () => this.state.undo());
+    this._btnBox.appendChild(this.undoBtn);
+
     this.boardAreaEl.appendChild(this._btnBox);
 
     // Hamburger dropdown menu
@@ -385,6 +393,9 @@ export class UIPanel {
 
   _updateNavButtons() {
     // Back/forward buttons removed — navigation via scroll wheel and arrow keys
+    if (this.undoBtn) {
+      this.undoBtn.disabled = this.state.engineThinking || !this.state.currentNode.parent;
+    }
   }
 
   _updateMoveList() {
